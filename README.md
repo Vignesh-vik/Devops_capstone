@@ -710,3 +710,115 @@ minikube image ls | grep hello-app
 - **Kubelet:** Runs on each node and ensures that the containers described in pod specifications are running correctly.
 
 ---
+
+---
+
+## Q9 - Kubernetes Containers
+
+
+### Commands and code
+
+**1. Create and apply the Deployment**
+
+Created `deployment.yaml` with:
+- Two replicas of `hello-app:v2`.
+- `imagePullPolicy: IfNotPresent`.
+- CPU and memory requests and limits.
+- Readiness and liveness probes configured on `/`.
+
+```bash
+kubectl apply -f deployment.yaml
+kubectl get deployments -n capstone
+kubectl get pods -n capstone
+```
+
+**2. Create and expose the NodePort Service**
+
+Created `service.yaml` with Service type `NodePort`.
+
+```bash
+kubectl apply -f service.yaml
+kubectl get services -n capstone
+minikube service hello-app -n capstone --url
+```
+
+**3. Scale the Deployment to four replicas**
+
+```bash
+kubectl scale deployment hello-app --replicas=4 -n capstone
+kubectl get deployments -n capstone
+kubectl get pods -n capstone
+```
+
+**4. Delete a pod and verify automatic replacement**
+
+```bash
+kubectl delete pod hello-app-84bbfd79df-6br79 -n capstone
+kubectl get pods -n capstone -w
+```
+
+**5. Build and load the updated application image**
+
+Updated the application greeting for version `v3`.
+
+```bash
+docker build -t hello-app:v3 .
+minikube image load hello-app:v3
+```
+
+**6. Perform a rolling update**
+
+```bash
+kubectl set image deployment/hello-app hello-app=hello-app:v3 -n capstone
+
+kubectl rollout status deployment/hello-app -n capstone
+
+kubectl rollout history deployment/hello-app -n capstone
+```
+
+**7. Roll back to the previous image version**
+
+```bash
+kubectl rollout undo deployment/hello-app -n capstone
+
+kubectl rollout status deployment/hello-app -n capstone
+
+kubectl rollout history deployment/hello-app -n capstone
+
+kubectl get deployment hello-app -n capstone
+kubectl get pods -n capstone
+```
+
+### Output
+
+**Deployment Configuration**
+
+![Deployment YAML](screenshots/q9_1.png)
+
+**Deployment and Pod Status**
+
+![Deployment and Pods](screenshots/q9_2.png)
+
+**NodePort Service Configuration**
+
+![NodePort Service](screenshots/q9_3.png)
+
+**Scaling to Four Replicas**
+
+![Scaling Deployment](screenshots/q9_5.png)
+
+**Pod Deletion and Automatic Replacement**
+
+![Pod Replacement](screenshots/q9_6.png)
+
+**Rolling Update to v3**
+
+![Rolling Update](screenshots/q9_7.png)
+
+**Rollback to v2**
+
+![Deployment Rollback](screenshots/q9_8.png)
+
+
+
+---
