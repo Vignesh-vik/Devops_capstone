@@ -631,3 +631,82 @@ docker volume ls
 
 
 ---
+
+---
+
+## Q8 - Kubernetes on Minikube
+
+### Commands and code
+
+**1. Start Minikube using the Docker driver**
+
+```bash
+minikube start --driver=docker
+```
+
+**2. Check Minikube status**
+
+```bash
+minikube status
+```
+
+**3. Display cluster information**
+
+```bash
+kubectl cluster-info
+```
+
+**4. Display cluster nodes**
+
+```bash
+kubectl get nodes
+```
+
+**5. Display system pods**
+
+```bash
+kubectl get pods -A
+```
+
+**6. Create the capstone namespace**
+
+```bash
+kubectl create namespace capstone
+kubectl get namespaces
+```
+
+**7. Load the application image into Minikube**
+
+```bash
+minikube image load hello-app:v2
+minikube image ls | grep hello-app
+```
+
+### Output
+
+**Minikube Startup and Status**
+
+![Minikube Status](screenshots/q8_1.png)
+
+**Cluster Information, Nodes and System Pods**
+
+![Kubernetes Cluster Information](screenshots/q8_2.png)
+
+**Capstone Namespace Creation**
+
+![Capstone Namespace](screenshots/q8_3.png)
+
+**Loading the Docker Image into Minikube**
+
+![Minikube Docker Image](screenshots/q8_4.png)
+
+### Explanation
+
+**Roles of Kubernetes Components**
+
+- **API Server:** Exposes the Kubernetes API and handles communication between cluster components and users.
+- **Scheduler:** Assigns newly created pods to suitable nodes based on available resources and scheduling requirements.
+- **etcd:** Stores the Kubernetes cluster's configuration and state data.
+- **Kubelet:** Runs on each node and ensures that the containers described in pod specifications are running correctly.
+
+---
