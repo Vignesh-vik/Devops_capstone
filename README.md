@@ -408,3 +408,112 @@ exit
 **Data Persistence:** A named volume stores application data independently of the container lifecycle. Recreating a container with the same volume allows the application to access its previously stored data.
 
 ---
+
+---
+
+## Q6 - Docker Network
+
+### Commands and code
+
+**1. Create a custom bridge network**
+
+```bash
+docker network create --driver bridge hello-net
+docker network ls
+docker network inspect hello-net
+```
+
+**2. Run the first container on the custom network**
+
+```bash
+docker run -d \
+  --name web1 \
+  --network hello-net \
+  hello-app:v2
+```
+
+**3. Run the second container on the same network**
+
+```bash
+docker run -d \
+  --name web2 \
+  --network hello-net \
+  hello-app:v2
+```
+
+**4. Test communication using Python urllib**
+
+```bash
+docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+```
+
+**5. Inspect the custom bridge network**
+
+```bash
+docker network inspect hello-net
+```
+
+**6. Recreate both containers on the default bridge network**
+
+```bash
+docker rm -f web1 web2
+
+docker run -d \
+  --name web1 \
+  --network bridge \
+  hello-app:v2
+
+docker run -d \
+  --name web2 \
+  --network bridge \
+  hello-app:v2
+```
+
+**7. Repeat the communication test**
+
+```bash
+docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+```
+
+### Output
+
+**Custom Bridge Network Creation**
+
+![Custom Bridge Network](screenshots/q6_1.png)
+
+**Running web1 Container**
+
+![web1 Container](screenshots/q6_2.png)
+
+**Container-to-Container Communication**
+
+![Container Communication](screenshots/q6_3.png)
+
+**Network Inspection and Container IP Addresses**
+
+![Network Inspection](screenshots/q6_4.png)
+
+**Default Bridge Communication Test**
+
+![Default Bridge Test](screenshots/q6_5.png)
+
+### Explanation
+
+**Difference Between Custom Bridge and Default Bridge Networks**
+
+- **Custom Bridge Network:** Provides automatic DNS resolution, allowing containers to communicate using their container names.
+- **Default Bridge Network:** Does not provide automatic container-name DNS resolution. Containers generally need to communicate using IP addresses.
+
+**Container IP Addresses on hello-net**
+
+| Container | IP Address |
+|---|---|
+| `web1` | `172.20.0.2` |
+| `web2` | `172.20.0.3` |
+
+**Communication Results**
+
+- On `hello-net`, `web2` successfully accessed `web1` using `http://web1:5000`.
+- On the default bridge network, the hostname `web1` failed to resolve, producing a `socket.gaierror`.
+
+---
