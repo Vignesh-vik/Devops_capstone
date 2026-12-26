@@ -22,7 +22,7 @@
 
 ### Initial Commit
 
-![Initial Commit](screenshots/git_initialcommit.png)
+![Initial Commit](screenshots/git_initalcommit.png)
 
 ---
 
