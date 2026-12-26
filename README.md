@@ -517,3 +517,117 @@ docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen(
 - On the default bridge network, the hostname `web1` failed to resolve, producing a `socket.gaierror`.
 
 ---
+
+---
+
+## Q7 - Docker Compose
+
+### Commands and code
+
+**1. Create the environment configuration**
+
+Created `.env` with the greeting variable:
+
+```env
+GREETING=Hello from Docker Compose
+```
+
+**2. Create the Docker Compose configuration**
+
+Created `docker-compose.yml` with the following configuration:
+
+```yaml
+services:
+  web1:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      GREETING: ${GREETING}
+    volumes:
+      - compose-data:/data
+    networks:
+      - compose-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/').read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  web2:
+    build: .
+    ports:
+      - "5003:5000"
+    environment:
+      GREETING: ${GREETING}
+    volumes:
+      - compose-data:/data
+    networks:
+      - compose-net
+    depends_on:
+      web1:
+        condition: service_healthy
+
+volumes:
+  compose-data:
+
+networks:
+  compose-net:
+    driver: bridge
+```
+
+**3. Validate the Compose configuration**
+
+```bash
+docker compose config
+```
+
+**4. Build and start the services**
+
+```bash
+docker compose up -d --build
+```
+
+**5. Check service status and logs**
+
+```bash
+docker compose ps
+docker compose logs
+```
+
+**6. Test both services**
+
+```bash
+curl http://localhost:5000
+curl http://localhost:5003
+```
+
+**7. Stop the services**
+
+```bash
+docker compose down
+```
+
+**8. Verify volume persistence**
+
+```bash
+docker volume ls
+```
+
+### Output
+
+**Compose Services and Health Status**
+
+![Compose Service Status](screenshots/q7_1.png)
+
+**Container Logs and Application Responses**
+
+![Compose Logs and Responses](screenshots/q7_2.png)
+
+**Stopping Services and Preserving the Volume**
+
+![Compose Shutdown and Volume](screenshots/q7_3.png)
+
+
+---
