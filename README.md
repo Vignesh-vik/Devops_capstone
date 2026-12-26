@@ -211,3 +211,91 @@ The image was successfully verified using its SHA256 digest.
 - Using specific version tags or image digests helps ensure predictable and reproducible deployments.
 
 ---
+
+---
+
+## Q4 - Docker Image
+
+
+
+### Commands and code
+
+**1. Build the first Docker image**
+
+```bash
+docker build -t hello-app:v1 .
+```
+
+**2. Run the application on port 5000**
+
+```bash
+docker run -d --name hello-app-v1 -p 5000:5000 hello-app:v1
+```
+
+**3. Verify the container and test the application**
+
+```bash
+docker ps
+curl http://localhost:5000
+```
+
+**4. Modify the application**
+
+Updated the default greeting in `app.py` to distinguish the second image version.
+
+**5. Build the second Docker image**
+
+```bash
+docker build -t hello-app:v2 .
+```
+
+**6. Inspect Docker image history**
+
+```bash
+docker history hello-app:v2
+```
+
+**7. Authenticate, tag and push the image to Docker Hub**
+
+```bash
+docker login
+docker tag hello-app:v2 vigneshvik/hello-app:v2
+docker push vigneshvik/hello-app:v2
+```
+
+**Docker Hub Repository:**  
+https://hub.docker.com/r/vigneshvik/hello-app
+
+
+
+### Output
+
+**Dockerfile**
+
+![Dockerfile](screenshots/q4_1.png)
+
+**Docker Ignore Configuration**
+
+![Docker Ignore](screenshots/q4_2.png)
+
+**Building hello-app:v1**
+
+![Docker Image v1 Build](screenshots/q4_3.png)
+
+**Running Container and Application Test**
+
+![Docker Container and Curl Test](screenshots/q4_4.png)
+
+**Building hello-app:v2 and Docker Layer Cache**
+
+![Docker Image v2 Build and Cache](screenshots/q4_5.png)
+
+**Docker Image History**
+
+![Docker Image History](screenshots/q4_6.png)
+
+**Pushing Image to Docker Hub**
+
+![Docker Hub Push](screenshots/q4_7.png)
+
+---
