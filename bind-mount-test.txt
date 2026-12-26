@@ -1,0 +1,2 @@
+This file was created on the host machine.
+Testing Docker bind mounts.
