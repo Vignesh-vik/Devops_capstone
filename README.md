@@ -299,3 +299,112 @@ https://hub.docker.com/r/vigneshvik/hello-app
 ![Docker Hub Push](screenshots/q4_7.png)
 
 ---
+
+---
+
+## Q5 - Docker Volume
+
+
+### Commands and code
+
+**1. Create and inspect a named volume**
+
+```bash
+docker volume create hello-data
+docker volume inspect hello-data
+```
+
+**2. Run the application with the named volume**
+
+```bash
+docker run -d \
+  --name hello-volume-test \
+  -p 5001:5000 \
+  -v hello-data:/data \
+  hello-app:v2
+```
+
+**3. Call the application five times**
+
+```bash
+for i in {1..5}; do
+    curl http://localhost:5001
+done
+```
+
+**4. Remove the container**
+
+```bash
+docker rm -f hello-volume-test
+```
+
+**5. Start a new container using the same volume**
+
+```bash
+docker run -d \
+  --name hello-volume-test-2 \
+  -p 5001:5000 \
+  -v hello-data:/data \
+  hello-app:v2
+```
+
+**6. Verify data persistence**
+
+```bash
+docker ps
+curl http://localhost:5001
+```
+
+**7. Test a bind mount**
+
+Created a test file named `bind-mount-test.txt` on the host using Vim.
+
+Run Python with the project directory mounted:
+
+```bash
+docker run --rm -it \
+  -v "$(pwd)":/workspace \
+  -w /workspace \
+  python:3.12-slim sh
+```
+
+Inside the container:
+
+```bash
+cat bind-mount-test.txt
+exit
+```
+
+### Output
+
+**Named Volume Creation and Inspection**
+
+![Named Volume](screenshots/q5_1.png)
+
+**Application Requests Using Named Volume**
+
+![Application Requests](screenshots/q5_2.png)
+
+**Data Persistence After Container Recreation**
+
+![Volume Persistence](screenshots/q5_3.png)
+
+**Bind Mount Verification**
+
+![Bind Mount](screenshots/q5_4.png)
+
+### Explanation
+
+**Difference Between Named Volumes and Bind Mounts**
+
+| Named Volume | Bind Mount |
+|---|---|
+| Managed by Docker. | Uses a specific host filesystem path. |
+| Stored in Docker-managed storage. | Uses files and directories from the host machine. |
+| Suitable for persistent application data. | Suitable for sharing source code and configuration files. |
+| Created using `docker volume create`. | Configured by specifying a host path and container path. |
+| Example: `hello-data:/data` | Example: `$(pwd):/workspace` |
+
+**Data Persistence:** A named volume stores application data independently of the container lifecycle. Recreating a container with the same volume allows the application to access its previously stored data.
+
+---
