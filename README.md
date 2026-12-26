@@ -30,14 +30,30 @@
 
 - Created Hello DevOps Scrum project.
 - Created Epic: Deploy Python hello app.
-- Created six stories.
-- Configured story points and acceptance criteria.
+- Created six stories covering Docker, Docker Compose, Kubernetes deployment, Kubernetes storage, Ansible, and Jenkins.
+- Added descriptions, acceptance criteria, priorities, and story points.
 - Created and started HD Sprint 1.
 
-*Screenshots to be added.*
+### Jira Project and Epic
+
+![Jira Project](screenshots/q1_1.png)
+
+### Jira Stories
+
+![Jira Stories](screenshots/q1_2.png)
+
+### Story Configuration
+
+![Story Configuration](screenshots/q1_3.png)
+
+### Sprint Backlog
+
+![Sprint Backlog](screenshots/q1_4.png)
+
+### Active Sprint
+
+![Active Sprint](screenshots/q1_5.png)
 
 ---
 
 # Q2 - Docker Basics
-
-*Pending*
