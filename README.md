@@ -1,22 +1,43 @@
 # DevOps Capstone Project
 
-Python Hello App deployment using Docker, Kubernetes, Ansible and Jenkins.
+## By Vignesh S
 
-## Project Tasks
+## PDA - Batch 4
 
-- Q1: Jira
-- Q2: Docker Basics
-- Q3: Docker Pull
-- Q4: Docker Image
-- Q5: Docker Volume
-- Q6: Docker Network
-- Q7: Docker Compose
-- Q8: Kubernetes on Minikube
-- Q9: Kubernetes Containers
-- Q10: Kubernetes Volume
-- Q11: Ansible Playbook
-- Q12: Jenkins Pipeline
+## Date: 26.12.2026
 
-## Screenshots
+---
 
-Screenshots for each question are stored in the screenshots directory.
+# Initial Configuration
+
+- Created GitHub repository.
+- Initialized local Git repository.
+- Configured GitHub remote.
+- Created screenshots directory.
+- Created initial commit and pushed to GitHub.
+
+### Git Initialization
+
+![Git Initialization](screenshots/git_init.png)
+
+### Initial Commit
+
+![Initial Commit](screenshots/git_initialcommit.png)
+
+---
+
+# Q1 - Jira Project Management
+
+- Created Hello DevOps Scrum project.
+- Created Epic: Deploy Python hello app.
+- Created six stories.
+- Configured story points and acceptance criteria.
+- Created and started HD Sprint 1.
+
+*Screenshots to be added.*
+
+---
+
+# Q2 - Docker Basics
+
+*Pending*
