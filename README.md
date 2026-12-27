@@ -50,6 +50,10 @@
 
 ![Active Sprint](screenshots/q1_5.png)
 
+### Final Sprint Board
+
+![Final Sprint Board](screenshots/q1_6.png)
+
 ---
 
 ## Q2 - Docker Basics
