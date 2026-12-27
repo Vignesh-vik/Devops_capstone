@@ -1024,3 +1024,130 @@ ansible-playbook -i inventory.ini deploy.yml -K
 ![Ansible Idempotency](screenshots/q11_5.png)
 
 ---
+
+---
+
+## Q12 - Jenkins CI/CD Pipeline
+
+### Commands and code
+
+**1. Install Java and Python virtual environment support**
+
+```bash
+sudo apt update
+sudo apt install -y openjdk-25-jre-headless python3-venv
+```
+
+**2. Start Jenkins**
+
+```bash
+sudo systemctl enable --now jenkins
+sudo systemctl status jenkins
+```
+
+Jenkins dashboard: `http://localhost:8080`
+
+**3. Create the application test**
+
+Created `test_app.py` to test the Flask `/` route using a temporary `DATA_DIR`.
+
+**4. Configure the Jenkins pipeline**
+
+Created a declarative `Jenkinsfile` with five stages:
+
+- Checkout
+- Setup
+- Test
+- Deploy
+- Verify
+
+**5. Run the application test locally**
+
+```bash
+python3 -m venv .venv
+
+.venv/bin/pip install -r requirements.txt pytest
+
+.venv/bin/pytest -v
+```
+
+**6. Configure the Jenkins Pipeline job**
+
+Configured the Pipeline job to retrieve the `Jenkinsfile` from GitHub.
+
+Repository URL:
+
+```text
+https://github.com/Vignesh-vik/Devops_capstone.git
+```
+
+Branch: `main`
+
+Script Path: `Jenkinsfile`
+
+**7. Execute the Jenkins pipeline**
+
+Triggered the pipeline using the Jenkins dashboard's **Build Now** option.
+
+**8. Verify the deployed application**
+
+```bash
+curl http://localhost:5001
+```
+
+**9. Update the application greeting**
+
+Changed the default greeting in `app.py` to:
+
+```python
+greeting = os.getenv("GREETING", "Hello from Jenkins Build 2")
+```
+
+Committed and pushed the updated application:
+
+```bash
+git add app.py
+git commit -m "feat(jenkins): update greeting for second pipeline run [HD-7]"
+git push origin main
+```
+
+**10. Execute the pipeline again**
+
+Triggered the second Jenkins build and verified the updated application response.
+
+### Output
+
+**Jenkins Dashboard**
+
+![Jenkins Dashboard](screenshots/q12_1.png)
+
+**Jenkinsfile and Application Test**
+
+![Jenkinsfile and Test](screenshots/q12_2.png)
+
+**Jenkins Pipeline Configuration**
+
+![Pipeline Configuration](screenshots/q12_3.png)
+
+**First Jenkins Build and Stage View**
+
+![Jenkins Stage View](screenshots/q12_4.png)
+
+**First Build Console Output**
+
+![Jenkins Console Output](screenshots/q12_5.png)
+
+**First Application Deployment**
+
+![Application Response](screenshots/q12_6.png)
+
+**Second Jenkins Build**
+
+![Second Pipeline Build](screenshots/q12_7.png)
+
+**Updated Application Response**
+
+![Updated Application](screenshots/q12_8.png)
+
+
+---
