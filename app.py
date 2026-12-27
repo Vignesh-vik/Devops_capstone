@@ -19,7 +19,7 @@ def hello():
 
     with open(DATA_FILE, "w") as f:
         f.write(str(count))
-    greeting = os.getenv("GREETING", "Hello from Docker v3")
+    greeting = os.getenv("GREETING", "Hello from Jenkins Build 2")
     return f"{greeting}! Visits: {count}\n"
 
 
