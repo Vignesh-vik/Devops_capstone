@@ -718,24 +718,24 @@ minikube image ls | grep hello-app
 
 **1. Create and apply the Deployment**
 
-Created `deployment.yaml` with:
+Created `kubernetes/deployment.yaml` with:
 - Two replicas of `hello-app:v2`.
 - `imagePullPolicy: IfNotPresent`.
 - CPU and memory requests and limits.
 - Readiness and liveness probes configured on `/`.
 
 ```bash
-kubectl apply -f deployment.yaml
+kubectl apply -f kubernetes/deployment.yaml
 kubectl get deployments -n capstone
 kubectl get pods -n capstone
 ```
 
 **2. Create and expose the NodePort Service**
 
-Created `service.yaml` with Service type `NodePort`.
+Created `kubernetes/service.yaml` with Service type `NodePort`.
 
 ```bash
-kubectl apply -f service.yaml
+kubectl apply -f kubernetes/service.yaml
 kubectl get services -n capstone
 minikube service hello-app -n capstone --url
 ```
@@ -828,10 +828,10 @@ kubectl get pods -n capstone
 
 **1. Create a 1 Gi PersistentVolumeClaim**
 
-Created `pvc.yaml` requesting 1 Gi of storage.
+Created `kubernetes/pvc.yaml` requesting 1 Gi of storage.
 
 ```bash
-kubectl apply -f pvc.yaml
+kubectl apply -f kubernetes/pvc.yaml
 kubectl get pvc -n capstone
 kubectl get pv
 ```
@@ -845,13 +845,13 @@ docker run --rm hello-app:v2 id
 
 **3. Update the Deployment**
 
-Updated `deployment.yaml` to:
+Updated `kubernetes/deployment.yaml` to:
 - Scale the application to one replica.
 - Mount `hello-data-pvc` at `/data`.
 - Configure `fsGroup: 10001`.
 
 ```bash
-kubectl apply -f deployment.yaml
+kubectl apply -f kubernetes/deployment.yaml
 kubectl rollout status deployment/hello-app -n capstone
 kubectl get pods -n capstone
 kubectl get pvc -n capstone
@@ -882,11 +882,11 @@ kubectl exec deployment/hello-app -n capstone -- python -c "import urllib.reques
 
 **6. Create a ConfigMap**
 
-Created `app-config.txt` using Vim.
+Created `kubernetes/app-config.txt` using Vim.
 
 ```bash
 kubectl create configmap app-config \
-  --from-file=app-config.txt \
+  --from-file=kubernetes/app-config.txt \
   -n capstone
 
 kubectl get configmap app-config -n capstone
@@ -895,10 +895,10 @@ kubectl describe configmap app-config -n capstone
 
 **7. Mount the ConfigMap as read-only**
 
-Updated `deployment.yaml` to mount the ConfigMap at `/config` with `readOnly: true`.
+Updated `kubernetes/deployment.yaml` to mount the ConfigMap at `/config` with `readOnly: true`.
 
 ```bash
-kubectl apply -f deployment.yaml
+kubectl apply -f kubernetes/deployment.yaml
 kubectl rollout status deployment/hello-app -n capstone
 ```
 
@@ -967,7 +967,7 @@ kubectl exec deployment/hello-app -n capstone -- touch /config/test.txt
 
 **1. Create the inventory**
 
-Created `inventory.ini` targeting localhost with a local connection.
+Created `ansible/inventory.ini` targeting localhost with a local connection.
 
 ```ini
 [local]
@@ -977,13 +977,13 @@ localhost ansible_connection=local
 **2. Validate the playbook**
 
 ```bash
-ansible-playbook -i inventory.ini deploy.yml --syntax-check
+ansible-playbook -i ansible/inventory.ini ansible/deploy.yml --syntax-check
 ```
 
 **3. Execute the playbook**
 
 ```bash
-ansible-playbook -i inventory.ini deploy.yml -K
+ansible-playbook -i ansible/inventory.ini ansible/deploy.yml -K
 ```
 
 **4. Verify the deployed application**
@@ -996,7 +996,7 @@ curl http://localhost:5002
 **5. Execute the playbook again to test idempotency**
 
 ```bash
-ansible-playbook -i inventory.ini deploy.yml -K
+ansible-playbook -i ansible/inventory.ini ansible/deploy.yml -K
 ```
 
 ### Output
