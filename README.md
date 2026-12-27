@@ -42,7 +42,7 @@
 
 ![Story Configuration](screenshots/q1_3.png)
 
-**Sprint Backlog**
+**Sprint Config**
 
 ![Sprint Backlog](screenshots/q1_4.png)
 
