@@ -381,25 +381,16 @@ exit
 
 ### Output
 
-**Named Volume Creation**
+![Named Volume Creation](screenshots/q5_1.png)
 
-![Named Volume](screenshots/q5_1.png)
+![Application with Named Volume](screenshots/q5_2.png)
 
-**Application with Named Volume**
+![Data Persistence After Container Recreation](screenshots/q5_3.png)
 
-![Application Requests](screenshots/q5_2.png)
+![Named Volume Inspection](screenshots/q5_4.png)
 
-**Data Persistence After Container Recreation**
+![Bind Mount Verification](screenshots/q5_5.png)
 
-![Volume Persistence](screenshots/q5_3.png)
-
-**Named Volume Inspection**
-
-![Volume Inspection](screenshots/q5_4.png)
-
-**Bind Mount Verification**
-
-![Bind Mount](screenshots/q5_5.png)
 ### Explanation
 
 **Difference Between Named Volumes and Bind Mounts**
