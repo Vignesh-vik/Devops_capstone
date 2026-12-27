@@ -822,3 +822,141 @@ kubectl get pods -n capstone
 
 
 ---
+---
+
+## Q10 - Kubernetes Volume
+
+### Commands and code
+
+**1. Create a 1 Gi PersistentVolumeClaim**
+
+Created `pvc.yaml` requesting 1 Gi of storage.
+
+```bash
+kubectl apply -f pvc.yaml
+kubectl get pvc -n capstone
+kubectl get pv
+```
+
+**2. Check the application user's UID and GID**
+
+```bash
+docker run --rm hello-app:v2 id
+```
+
+
+**3. Update the Deployment**
+
+Updated `deployment.yaml` to:
+- Scale the application to one replica.
+- Mount `hello-data-pvc` at `/data`.
+- Configure `fsGroup: 10001`.
+
+```bash
+kubectl apply -f deployment.yaml
+kubectl rollout status deployment/hello-app -n capstone
+kubectl get pods -n capstone
+kubectl get pvc -n capstone
+```
+
+**4. Record the visit count before pod deletion**
+
+```bash
+kubectl exec deployment/hello-app -n capstone -- python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:5000/').read().decode())"
+```
+
+**5. Delete the pod and verify persistence**
+
+```bash
+kubectl delete pod POD_NAME -n capstone
+
+kubectl wait --for=condition=Ready pod \
+  -l app=hello-app \
+  -n capstone \
+  --timeout=120s
+```
+
+Check the application after pod recreation:
+
+```bash
+kubectl exec deployment/hello-app -n capstone -- python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:5000/').read().decode())"
+```
+
+**6. Create a ConfigMap**
+
+Created `app-config.txt` using Vim.
+
+```bash
+kubectl create configmap app-config \
+  --from-file=app-config.txt \
+  -n capstone
+
+kubectl get configmap app-config -n capstone
+kubectl describe configmap app-config -n capstone
+```
+
+**7. Mount the ConfigMap as read-only**
+
+Updated `deployment.yaml` to mount the ConfigMap at `/config` with `readOnly: true`.
+
+```bash
+kubectl apply -f deployment.yaml
+kubectl rollout status deployment/hello-app -n capstone
+```
+
+Verify the mounted file:
+
+```bash
+kubectl exec deployment/hello-app -n capstone -- cat /config/app-config.txt
+```
+
+Verify read-only access:
+
+```bash
+kubectl exec deployment/hello-app -n capstone -- touch /config/test.txt
+```
+
+### Output
+
+**PersistentVolumeClaim Creation**
+
+![PVC Creation](screenshots/q10_1.png)
+
+**PersistentVolume and PVC Bound Status**
+
+![PV and PVC Status](screenshots/q10_2.png)
+
+**Deployment with Persistent Volume Mounted at /data**
+
+![Deployment PVC Mount](screenshots/q10_3.png)
+
+**Application Visit Count Before Pod Deletion**
+
+![Visit Count Before Deletion](screenshots/q10_4.png)
+
+**Application Visit Count After Pod Recreation**
+
+![Visit Count After Recreation](screenshots/q10_5.png)
+
+**ConfigMap Creation and Inspection**
+
+![ConfigMap](screenshots/q10_6.png)
+
+**Read-only ConfigMap Mount at /config**
+
+![Read-only ConfigMap Mount](screenshots/q10_7.png)
+
+### Explanation
+
+**Difference Between emptyDir and PersistentVolumeClaim**
+
+- **emptyDir:** A temporary volume created when a pod is assigned to a node. Its data is deleted when the pod is removed.
+- **PersistentVolumeClaim:** Requests persistent storage from Kubernetes. The data remains available across pod deletion and recreation as long as the underlying PersistentVolume is retained.
+
+**Persistent Storage:** The application stores its visit counter in `/data`, which is backed by the `hello-data-pvc` claim. The replacement pod can access the previously stored data.
+
+**ConfigMap:** A ConfigMap stores configuration data as key-value pairs or files. It can be mounted inside a container to provide configuration without rebuilding the Docker image.
+
+**Read-only Mount:** The ConfigMap is mounted at `/config` with `readOnly: true`, allowing the application to read the configuration file but preventing modifications.
+
+---
