@@ -377,11 +377,11 @@ exit
 
 ### Output
 
-**Named Volume Creation and Inspection**
+**Named Volume Creation**
 
 ![Named Volume](screenshots/q5_1.png)
 
-**Application Requests Using Named Volume**
+**Application with Named Volume**
 
 ![Application Requests](screenshots/q5_2.png)
 
@@ -389,10 +389,13 @@ exit
 
 ![Volume Persistence](screenshots/q5_3.png)
 
+**Named Volume Inspection**
+
+![Volume Inspection](screenshots/q5_4.png)
+
 **Bind Mount Verification**
 
-![Bind Mount](screenshots/q5_4.png)
-
+![Bind Mount](screenshots/q5_5.png)
 ### Explanation
 
 **Difference Between Named Volumes and Bind Mounts**
