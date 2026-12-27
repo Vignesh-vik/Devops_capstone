@@ -960,3 +960,67 @@ kubectl exec deployment/hello-app -n capstone -- touch /config/test.txt
 **Read-only Mount:** The ConfigMap is mounted at `/config` with `readOnly: true`, allowing the application to read the configuration file but preventing modifications.
 
 ---
+
+---
+
+## Q11 - Ansible Playbook
+
+### Commands and code
+
+**1. Create the inventory**
+
+Created `inventory.ini` targeting localhost with a local connection.
+
+```ini
+[local]
+localhost ansible_connection=local
+```
+
+**2. Validate the playbook**
+
+```bash
+ansible-playbook -i inventory.ini deploy.yml --syntax-check
+```
+
+**3. Execute the playbook**
+
+```bash
+ansible-playbook -i inventory.ini deploy.yml -K
+```
+
+**4. Verify the deployed application**
+
+```bash
+docker ps
+curl http://localhost:5002
+```
+
+**5. Execute the playbook again to test idempotency**
+
+```bash
+ansible-playbook -i inventory.ini deploy.yml -K
+```
+
+### Output
+
+**Ansible Inventory and Ping Test**
+
+![Ansible Inventory](screenshots/q11_1.png)
+
+**Ansible Deployment Playbook**
+
+![Ansible Playbook](screenshots/q11_2.png)
+
+**First Playbook Execution**
+
+![First Ansible Execution](screenshots/q11_3.png)
+
+**Running Container and Application Response**
+
+![Application Verification](screenshots/q11_4.png)
+
+**Second Playbook Execution and Idempotency**
+
+![Ansible Idempotency](screenshots/q11_5.png)
+
+---
